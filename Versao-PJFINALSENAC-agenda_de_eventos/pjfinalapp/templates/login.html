@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - Radar Eventos{% endblock %}
+
+{% block content %}
+<style>
+    .auth-container { display: flex; justify-content: center; align-items: center; min-height: 70vh; }
+    .auth-box { background-color: #e6e6e6; padding: 40px; width: 100%; max-width: 400px; text-align: center; }
+    .auth-box input { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #333; box-sizing: border-box; }
+    .btn-auth { width: 100%; padding: 12px; background-color: #333; color: #fff; border: none; cursor: pointer; font-weight: bold; }
+</style>
+
+<div class="auth-container">
+    <div class="auth-box">
+        <h2>Login</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Usuário" required>
+            <input type="password" name="password" placeholder="Senha" required>
+            <button type="submit" class="btn-auth">Entrar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

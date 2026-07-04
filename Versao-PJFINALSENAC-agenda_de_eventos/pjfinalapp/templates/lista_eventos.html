@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Listagem de Eventos - Radar Eventos{% endblock %}
+
+{% block content %}
+<style>
+body {
+    background: url('{% static "imagens/mesa.jpg" %}');
+    background-size: cover;
+    background-position: center;
+}
+.box-lista{background-color:#ddd7d7;padding:30px;border:1px solid #000;width:100%;max-width:800px}
+</style>
+
+<div class="box-lista">
+<h2>Eventos Disponíveis</h2>
+<hr style="border:0;border-top:2px solid #000;margin:15px 0">
+<p>Lista de eventos.</p>
+</div>
+{% endblock %}

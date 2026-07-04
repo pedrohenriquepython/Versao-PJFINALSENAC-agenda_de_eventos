@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Cadastro - Radar Eventos{% endblock %}
+
+{% block content %}
+<style>
+    .caixa-central {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 70vh;
+    }
+
+    .painel-usuario {
+        background-color: #d4d4d4;
+        padding: 40px;
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+    }
+
+    .painel-usuario input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 20px;
+        border: 1px solid #000;
+        box-sizing: border-box;
+    }
+
+    .botao-confirmar {
+        width: 100%;
+        padding: 12px;
+        background-color: #1a1a1a;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+    }
+</style>
+
+<div class="caixa-central">
+    <div class="painel-usuario">
+        <h2>Cadastre-se</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Nome de usuário" required>
+            <input type="email" name="email" placeholder="E-mail" required>
+            <input type="password" name="password" placeholder="Senha" required>
+            <button type="submit" class="botao-confirmar">Cadastrar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

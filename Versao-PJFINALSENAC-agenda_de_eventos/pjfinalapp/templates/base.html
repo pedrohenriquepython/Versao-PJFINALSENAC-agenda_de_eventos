@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Radar Eventos{% endblock %}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { display: flex; flex-direction: column; min-height: 100vh; font-family: Arial, sans-serif; }
+        
+        .barra-topo { background-color: #001533; color: #ffffff; padding: 25px 20px; border-bottom: 2px solid #00509e; }
+        .centro-topo { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+        
+        .area-logo h1 { font-family: "Times New Roman", Times, serif; font-size: 28px; }
+        .area-logo p { font-size: 12px; opacity: 0.8; }
+        
+        .menu-navegacao { display: flex; gap: 20px; }
+        .menu-navegacao a { color: #ffffff; text-decoration: none; font-size: 14px; font-weight: bold; }
+        .menu-navegacao a:hover { text-decoration: underline; }
+
+        .fundo-busca { background-color: #cccccc; padding: 20px; text-align: center; }
+        .centro-busca { max-width: 1200px; margin: 0 auto; }
+        .centro-busca input { width: 100%; max-width: 500px; padding: 10px; border: 1px solid #777; border-radius: 4px; }
+
+        .conteudo-principal { flex: 1; display: flex; justify-content: center; align-items: center; width: 100%; padding: 20px; }
+        .rodape { background-color: #001533; color: #ffffff; text-align: center; padding: 20px; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <header class="barra-topo">
+        <div class="centro-topo">
+            <div class="area-logo">
+                <a href="/" style="color: #fff; text-decoration: none;">
+                    <h1>Radar Eventos</h1>
+                    <p>Encontre. Planeje. Participe.</p>
+                </a>
+            </div>
+            
+            <nav class="menu-navegacao">
+                <a href="/">Início</a>
+                <a href="/criar-evento/">Criar Evento</a>
+                <a href="/lista-eventos/">Listagem</a>
+                <a href="/historico/">Histórico</a>
+                <a href="/login/">Login</a>
+                <a href="/cadastro/">Cadastro</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="fundo-busca">
+        <div class="centro-busca">
+            <input type="text" placeholder="Buscar eventos por título ou local...">
+        </div>
+    </div>
+    
+    <main class="conteudo-principal">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <footer class="rodape">
+        <p>@2026 - Projeto Final</p>
+    </footer>
+</body>
+</html>

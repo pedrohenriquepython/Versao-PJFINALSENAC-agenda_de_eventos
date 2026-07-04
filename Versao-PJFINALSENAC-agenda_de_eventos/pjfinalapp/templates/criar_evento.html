@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Criar Evento - Agenda{% endblock %}
+
+{% block content %}
+<style>
+    .container-criar {
+        display: flex;
+        width: 100%;
+        max-width: 1200px;
+        min-height: 80vh;
+        overflow: hidden;
+    }
+
+    .lado-esquerdo {
+        flex: 1;
+        background-color: #e6e6e6;
+        display: flex;
+    }
+
+    
+    .lado-esquerdo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .lado-direito {
+        flex: 1;
+        background-color: #9f9f9f;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+    }
+
+    .formulario-box {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .formulario-box h2 {
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 28px;
+        color: #000;
+    }
+
+    .formulario-box label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 16px;
+        color: #000;
+    }
+
+    .formulario-box input[type="text"] {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 25px;
+        border: 1px solid #333;
+        background-color: #fff;
+        font-size: 14px;
+    }
+
+    .btn-confirmar {
+        display: block;
+        width: 150px;
+        margin: 20px auto 0 auto;
+        padding: 12px;
+        background-color: #f2f2f2;
+        border: 1px solid #333;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        text-align: center;
+    }
+
+    .btn-confirmar:hover {
+        background-color: #ddd;
+    }
+</style>
+
+<div class="container-criar">
+    <div class="lado-esquerdo">
+        <img src="{% static 'imagens/champgne.jpg' %}" alt="Evento">
+    </div>
+
+    <div class="lado-direito">
+        <div class="formulario-box">
+            <h2>Crie seu Evento:</h2>
+            
+            <form action="" method="POST">
+                {% csrf_token %}
+                
+                <label for="nome_evento">Nome do Evento:</label>
+                <input type="text" id="nome_evento" name="nome_evento" placeholder="Digite...">
+
+                <label for="participantes">Quantos Participantes?</label>
+                <input type="text" id="participantes" name="participantes" placeholder="Digite...">
+
+                <label for="tipo_evento">Tipo de Evento:</label>
+                <input type="text" id="tipo_evento" name="tipo_evento" placeholder="Digite...">
+
+                <label for="modalidade">Seu Evento é Presencial, Remoto ou Híbrido?</label>
+                <input type="text" id="modalidade" name="modalidade" placeholder="Digite...">
+
+                <button type="submit" class="btn-confirmar">Confirmar</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

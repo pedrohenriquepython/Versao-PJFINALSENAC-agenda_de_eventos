@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Início - Radar Eventos{% endblock %}
+
+{% block content %}
+<style>
+    .home-banner {
+        width: 100%;
+        max-width: 900px;
+        margin: 20px auto;
+        padding: 10px;
+        background-color: #ffffff;
+        border: 1px solid #777;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        display: flex;
+        justify-content: center;
+    }
+
+    .home-banner img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+    }
+</style>
+
+<div class="home-banner">
+    <img src="{% static 'imagens/fotoquadro.jpg' %}" alt="FOTO">
+</div>
+{% endblock %}
